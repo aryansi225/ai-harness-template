@@ -1,0 +1,60 @@
+{
+  "name": "AI Harness",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".",
+    "args": {
+      "PYTHON_VERSION": "3.12",
+      "PYTHON_IMAGE_DIGEST": "sha256:7876580dc67fd460fd962f004cbeb480027e9bbc0657096f1087db11f9eaff39",
+      "NODE_VERSION": "22",
+      "CODEX_VERSION": "latest",
+      "CLAUDE_CODE_VERSION": "latest",
+      "PNPM_VERSION": "latest"
+    }
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+  "init": true,
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW"
+  ],
+  "mounts": [
+    "source=ai-harness-codex-${devcontainerId},target=/home/vscode/.codex,type=volume",
+    "source=ai-harness-claude-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=ai-harness-cache-${devcontainerId},target=/home/vscode/.cache,type=volume",
+    "source=ai-harness-history-${devcontainerId},target=/commandhistory,type=volume"
+  ],
+  "containerEnv": {
+    "CODEX_HOME": "/home/vscode/.codex",
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    "HISTFILE": "/commandhistory/.zsh_history",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "PYTHONUNBUFFERED": "1",
+    "AI_HARNESS_FIREWALL": "strict",
+    "AI_HARNESS_ALLOWED_DOMAINS": "api.openai.com auth.openai.com chatgpt.com api.anthropic.com console.anthropic.com github.com api.github.com raw.githubusercontent.com objects.githubusercontent.com registry.npmjs.org pypi.org files.pythonhosted.org deb.debian.org security.debian.org"
+  },
+  "postStartCommand": "bash /usr/local/bin/post-start.sh",
+  "waitFor": "postStartCommand",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "ms-azuretools.vscode-docker",
+        "GitHub.vscode-pull-request-github",
+        "yzhang.markdown-all-in-one",
+        "openai.chatgpt",
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        "files.eol": "\n",
+        "editor.formatOnSave": false,
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      }
+    }
+  }
+}

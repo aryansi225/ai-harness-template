@@ -1,0 +1,10 @@
+{
+  "id": "ai-harness",
+  "version": "1.0.0",
+  "name": "AI Harness",
+  "description": "A minimal, non-root development container for Codex, Claude Code, and general AI-assisted project work.",
+  "options": {},
+  "platforms": [
+    "Any"
+  ]
+}
